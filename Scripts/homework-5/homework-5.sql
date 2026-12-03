@@ -2,6 +2,7 @@
 Спроектировать схему «блог» полностью (authors, posts, categories, tags, post_tags) в одной БД blog: правильные
 первичные ключи, внешние ключи для связей 1:N и M:N, промежуточная таблица с составным первичным ключом. Записать все
 CREATE TABLE в файл lesson5.sql.
+
 */
 
 DROP TABLE IF EXISTS post_tags, posts, tags, categories, authors;
