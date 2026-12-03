@@ -77,9 +77,9 @@ ALTER TABLE post_tags ALTER COLUMN tag_id SET NOT NULL;
 автора — RESTRICT, для категории — SET NULL, для связей постов и тегов — CASCADE.
 */
 
--- ON DELETE RESTRICT: нельзя удалить автора, пока у него есть посты — иначе статьи потеряют смысл без владельца.
 ALTER TABLE posts DROP CONSTRAINT IF EXISTS posts_author_id_fkey;
 ALTER TABLE posts DROP CONSTRAINT IF EXISTS posts_category_id_fkey;
+-- ON DELETE RESTRICT: нельзя удалить автора, пока у него есть посты — иначе статьи потеряют смысл без владельца.
 ALTER TABLE posts
     ADD CONSTRAINT posts_author_id_fkey
         FOREIGN KEY (author_id) REFERENCES authors(id) ON DELETE RESTRICT;
@@ -87,9 +87,10 @@ ALTER TABLE posts
 ALTER TABLE posts
     ADD CONSTRAINT posts_category_id_fkey
         FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL;
--- ON DELETE CASCADE: при удалении поста или тега связи удаляются автоматически.
+
 ALTER TABLE post_tags DROP CONSTRAINT IF EXISTS post_tags_post_id_fkey;
 ALTER TABLE post_tags DROP CONSTRAINT IF EXISTS post_tags_tag_id_fkey;
+-- ON DELETE CASCADE: при удалении поста или тега связи удаляются автоматически.
 ALTER TABLE post_tags
     ADD CONSTRAINT post_tags_post_id_fkey
         FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE;
